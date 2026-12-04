@@ -1,0 +1,23 @@
+# Saved scan reports (may contain other businesses' details; keep them off GitHub)
+reports/
+
+# Python's own cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets (never commit these)
+.env
+
+# Local Claude settings
+.claude/
+
+# Personal study files (stay on this laptop only)
+CLAUDE.md
+PROGRESS.md
+CURRICULUM.md
+practice/
+Sidefun.py
