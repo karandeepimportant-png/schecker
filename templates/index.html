@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Can scammers fake your business's email?</h1>
+  <p>Enter your domain to check its email protection, website certificate and security headers, explained in plain English.</p>
+
+  <form method="post" action="{{ url_for('scan_page') }}">
+    <label for="domain">Your domain</label>
+    <div class="row">
+      <input id="domain" name="domain" type="text" maxlength="300" placeholder="e.g. yourbusiness.co.uk"
+             value="{{ typed or '' }}" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus>
+      <button type="submit">Check</button>
+    </div>
+  </form>
+
+  {% if error %}
+  <p class="error" role="alert">{{ error }}</p>
+  {% endif %}
+
+  <p class="hint">A check takes about 10 seconds.</p>
+</section>
+{% endblock %}

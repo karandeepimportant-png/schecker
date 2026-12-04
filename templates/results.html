@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ report.domain }} - Security Checker{% endblock %}
+{% block content %}
+<section class="score-card grade-{{ report.grade | lower }}">
+  <div class="grade">{{ report.grade }}</div>
+  <div>
+    <h1>{{ report.domain }}</h1>
+    <p class="score">{{ report.score }}/100</p>
+    <p class="muted">Checked {{ report.checked_at | replace("T", " at ") }}</p>
+  </div>
+</section>
+
+{% if report.advice %}
+<section class="advice">
+  <h2>What to fix (most important first)</h2>
+  <ol>
+    {% for item in report.advice %}
+    <li><strong>{{ item.check }}:</strong> {{ item.text }}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<section class="advice good">
+  <h2>Nice, everything we checked looks good.</h2>
+</section>
+{% endif %}
+
+<section class="checks">
+  {% for result in report.checks %}
+  <article class="check">
+    <div class="check-head">
+      <h3>{{ result.check }} <span class="muted">{{ result.title }}</span></h3>
+      <span class="rating rating-{{ result.rating | lower | replace('/', '') }}">{{ result.rating }}</span>
+    </div>
+    <p>{{ result.summary }}</p>
+    {% if result.record %}
+    <p class="record"><code>{{ result.record }}</code></p>
+    {% endif %}
+    {% if result.details %}
+    <ul class="details">
+      {% for detail in result.details %}
+      <li>{{ detail }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<p><a class="button" href="{{ url_for('home') }}">Check another domain</a></p>
+{% endblock %}
