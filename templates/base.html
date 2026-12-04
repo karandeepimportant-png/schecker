@@ -3,19 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>{% block title %}Security Checker{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header>
-    <a class="logo" href="{{ url_for('home') }}">Security Checker</a>
+  <header class="site-header">
+    <a class="logo" href="{{ url_for('home') }}">
+      <img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="28" height="28">
+      Security Checker
+    </a>
+    <nav>
+      <a href="{{ url_for('home') }}#what-we-check">What we check</a>
+    </nav>
   </header>
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer>
-    Only public settings are checked (DNS records, the certificate and website headers).
-    This is not a hacking test, and a good score doesn't prove a business is secure.
+  <footer class="site-footer">
+    <p>Only public settings are checked (DNS records, the certificate and website headers).
+    This is not a hacking test, and a good score doesn't prove a business is secure.</p>
   </footer>
 </body>
 </html>

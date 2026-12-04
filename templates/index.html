@@ -2,21 +2,55 @@
 {% block content %}
 <section class="hero">
   <h1>Can scammers fake your business's email?</h1>
-  <p>Enter your domain to check its email protection, website certificate and security headers, explained in plain English.</p>
+  <p class="lead">Check your domain's email and website protection, explained in plain English.</p>
 
-  <form method="post" action="{{ url_for('scan_page') }}">
-    <label for="domain">Your domain</label>
-    <div class="row">
-      <input id="domain" name="domain" type="text" maxlength="300" placeholder="e.g. yourbusiness.co.uk"
-             value="{{ typed or '' }}" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus>
-      <button type="submit">Check</button>
-    </div>
+  <form class="scan-form" method="post" action="{{ url_for('scan_page') }}">
+    <label for="domain" class="sr-only">Your domain</label>
+    <input id="domain" name="domain" type="text" maxlength="300" placeholder="yourbusiness.co.uk"
+           value="{{ typed or '' }}" autocomplete="off" autocapitalize="none" spellcheck="false" required autofocus>
+    <button type="submit">Check my domain</button>
   </form>
 
   {% if error %}
   <p class="error" role="alert">{{ error }}</p>
   {% endif %}
 
-  <p class="hint">A check takes about 10 seconds.</p>
+  <p class="hint">Takes about 10 seconds. Only public settings are checked.</p>
+</section>
+
+<section class="features" id="what-we-check">
+  <h2>What we check</h2>
+  <div class="feature-grid">
+    <article class="feature">
+      <span class="tag">SPF</span>
+      <h3>Who can send your email</h3>
+      <p>Stops strangers sending email as you.</p>
+    </article>
+    <article class="feature">
+      <span class="tag">DMARC</span>
+      <h3>What happens to fakes</h3>
+      <p>Tells inboxes to block email pretending to be you.</p>
+    </article>
+    <article class="feature">
+      <span class="tag">DKIM</span>
+      <h3>Email signatures</h3>
+      <p>Proves your emails weren't changed on the way.</p>
+    </article>
+    <article class="feature">
+      <span class="tag">HTTPS</span>
+      <h3>Your padlock</h3>
+      <p>Checks your certificate is valid and not about to expire.</p>
+    </article>
+    <article class="feature">
+      <span class="tag">Headers</span>
+      <h3>Browser safety settings</h3>
+      <p>Five settings that protect people visiting your site.</p>
+    </article>
+    <article class="feature">
+      <span class="tag">Score</span>
+      <h3>One clear grade</h3>
+      <p>A to F, with the most important fix first.</p>
+    </article>
+  </div>
 </section>
 {% endblock %}
